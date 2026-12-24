@@ -56,6 +56,14 @@ public sealed class OverlayWindowService
             if (overlay.IsVisible)
             {
                 window.Show();
+                if (OperatingSystem.IsLinux())
+                {
+                    // X11 window managers can discard these hints when a window is hidden, so we reset them.
+                    window.Topmost = false;
+                    window.Topmost = true;
+                    window.ShowInTaskbar = true;
+                    window.ShowInTaskbar = false;
+                }
             }
             else
             {
